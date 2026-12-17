@@ -15,7 +15,7 @@ Build a website for a shop in five minutes, with no code. Pick what you sell, ty
 - **Site language**: English, Norwegian or Russian for buttons, cart and order messages.
 - **Live preview** in desktop and phone frames, using CSS container queries, so the preview matches the real site exactly.
 - **Undo and redo** (Ctrl+Z), autosave in the browser.
-- **Export**: one self-contained `index.html`, about 20 KB without photos. Works on Netlify Drop, GitHub Pages or any host.
+- **Export**: one self-contained `index.html`, about 20 KB without photos, with a tab icon, social sharing tags and schema.org data for search engines. Works on Netlify Drop, GitHub Pages or any host.
 
 ## How it is built
 

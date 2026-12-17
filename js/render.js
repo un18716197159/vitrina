@@ -274,6 +274,16 @@ export function cartRuntime(root, cfg) {
 export function exportHtml(s) {
   const r = renderSite(s);
   const json = JSON.stringify(r.cfg).replace(/</g, '\\u003c');
+  // Tab icon: the first letter of the shop name on the brand colour
+  const letter = (s.name.trim()[0] || 'S').toUpperCase();
+  const icon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${r.pal.main}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="${r.pal.main === r.pal.ink ? r.pal.bg : '#fff'}">${esc(letter)}</text></svg>`)}`;
+  // Structured data so search engines understand the business
+  const ld = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Store', name: s.name, description: s.tagline,
+    ...(s.address ? { address: s.address } : {}), ...(s.hours ? { openingHours: s.hours } : {}),
+    ...(s.phone ? { telephone: '+' + s.phone.replace(/\D/g, '') } : {}), ...(s.email ? { email: s.email } : {}),
+    makesOffer: r.cfg.products.map(p => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name }, price: p.price, priceCurrency: /kr/i.test(s.currency) ? 'NOK' : s.currency }))
+  }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="${s.lang === 'no' ? 'nb' : s.lang || 'en'}">
 <head>
@@ -281,6 +291,12 @@ export function exportHtml(s) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(s.name)}</title>
 <meta name="description" content="${esc(s.tagline)}">
+<meta name="theme-color" content="${r.pal.main}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(s.name)}">
+<meta property="og:description" content="${esc(s.tagline)}">
+<link rel="icon" href="${icon}">
+<script type="application/ld+json">${ld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${r.font}" rel="stylesheet">
 <style>html{scroll-behavior:smooth}body{margin:0;background:${r.pal.bg}}${r.css}</style>
