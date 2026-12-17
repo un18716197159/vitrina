@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrina shop builder</title>
+<meta name="claude:search" content="A no-code website builder for small shops. Pick what you sell, type a name, choose colours, fonts and layout, edit products with prices and photos, and watch a real storefront update live on desktop or phone, with a working cart that sends orders by WhatsApp or email. Then download the whole site as one HTML file. Light editor with black type and electric blue, like Wix, Squarespace or a Shopify theme editor.">
+<meta name="description" content="Build a website for your shop in five minutes. Live preview, working cart, one-file download.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bff'/%3E%3Cpath d='M7 10h18l-2 4H9zM9 16h14v8H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link id="site-fonts" rel="stylesheet" href="">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#">vitrina<i>.</i></a>
+  <span class="saved" id="saved">Saved</span>
+  <div class="bar-mid">
+    <div class="seg" role="group" aria-label="Preview size">
+      <button type="button" id="dev-desk" class="on" aria-pressed="true">Desktop</button>
+      <button type="button" id="dev-phone" aria-pressed="false">Phone</button>
+    </div>
+    <button type="button" class="icon" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button type="button" class="icon" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  </div>
+  <button type="button" class="btn" id="export">Get my website</button>
+</header>
+
+<div class="app">
+  <aside class="panel" aria-label="Editor">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="biz" class="on" aria-selected="true">Business</button>
+      <button type="button" role="tab" data-tab="look" aria-selected="false">Design</button>
+      <button type="button" role="tab" data-tab="prod" aria-selected="false">Products</button>
+      <button type="button" role="tab" data-tab="info" aria-selected="false">Details</button>
+    </nav>
+
+    <section class="pane" data-pane="biz">
+      <h2>What do you sell?</h2>
+      <div class="kinds" id="kinds"></div>
+      <label>Shop name<input id="name" maxlength="40"></label>
+      <label>Tagline<textarea id="tagline" rows="2" maxlength="140"></textarea></label>
+      <label>About your shop<textarea id="about" rows="5" maxlength="900"></textarea></label>
+    </section>
+
+    <section class="pane" data-pane="look" hidden>
+      <h2>Colours</h2>
+      <div class="palettes" id="palettes"></div>
+      <h2>Fonts</h2>
+      <div class="fonts" id="fonts"></div>
+      <h2>Top of the page</h2>
+      <div class="heroes" id="heroes"></div>
+      <h2>Corners</h2>
+      <div class="shapes" id="shapes"></div>
+      <button type="button" class="ghost" id="shuffle">Surprise me</button>
+    </section>
+
+    <section class="pane" data-pane="prod" hidden>
+      <div class="pane-top"><h2>Products</h2><label class="mini">Currency<input id="currency" maxlength="5"></label></div>
+      <p class="hint">Click a picture to upload your own photo. Drag the handle to reorder.</p>
+      <ol class="plist" id="plist"></ol>
+      <button type="button" class="ghost" id="add-prod">Add a product</button>
+    </section>
+
+    <section class="pane" data-pane="info" hidden>
+      <h2>Site language</h2>
+      <div class="radios three" id="langs"></div>
+      <p class="hint">Buttons, cart and order messages switch language. Your own texts stay as you write them.</p>
+      <h2>Orders</h2>
+      <div class="radios">
+        <label><input type="radio" name="order" value="whatsapp"><span>WhatsApp</span></label>
+        <label><input type="radio" name="order" value="email"><span>Email</span></label>
+      </div>
+      <p class="hint">Customers fill a cart and the order lands in your WhatsApp or inbox, with items and total written out.</p>
+      <div class="two">
+        <label>WhatsApp number<input id="phone" inputmode="tel" placeholder="47 900 00 000"></label>
+        <label>Email<input id="email" type="email"></label>
+      </div>
+      <label>Address<input id="address"></label>
+      <label>Opening hours<input id="hours"></label>
+      <label>Instagram<input id="instagram" placeholder="@yourshop"></label>
+      <h2>Sections</h2>
+      <div class="toggles" id="toggles"></div>
+      <h2>Questions and answers</h2>
+      <ol class="faq" id="faq"></ol>
+      <button type="button" class="ghost" id="add-faq">Add a question</button>
+      <button type="button" class="ghost danger" id="reset">Start over</button>
+    </section>
+  </aside>
+
+  <main class="stage" id="stage" aria-label="Live preview">
+    <div class="device" id="device">
+      <div class="chrome"><i></i><i></i><i></i><span id="url">yourshop.com</span></div>
+      <div class="screen" id="screen"><div id="host"></div></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="welcome" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="w-title">
+    <button type="button" class="x" id="w-close" aria-label="Close" hidden>×</button>
+    <p class="kicker">Website builder for small shops</p>
+    <h1 id="w-title">Your shop online in five minutes.</h1>
+    <p class="lead">Pick what you sell. We fill in a complete site with products, prices and a working cart. Then make it yours.</p>
+    <div class="kinds big" id="w-kinds"></div>
+  </div>
+</div>
+
+<div class="modal" id="exp" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="e-title">
+    <button type="button" class="x" id="exp-close" aria-label="Close">×</button>
+    <h2 id="e-title">Your website is ready</h2>
+    <p class="lead">One file with everything inside: pages, styles, pictures and the cart. <span id="e-size"></span></p>
+    <div class="exp-btns">
+      <button type="button" class="btn" id="dl">Download index.html</button>
+      <button type="button" class="btn line" id="copy">Copy HTML</button>
+      <button type="button" class="btn line" id="open">Open in new tab</button>
+    </div>
+    <p class="msg" id="e-msg" role="status"></p>
+    <h3>Put it online for free</h3>
+    <ol class="steps">
+      <li><b>Netlify Drop</b>Go to app.netlify.com/drop and drag the file in. You get a link in seconds.</li>
+      <li><b>GitHub Pages</b>Create a repository, upload index.html, then turn on Pages in Settings.</li>
+      <li><b>Your own domain</b>Point the domain to either of them. We can help with this.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
